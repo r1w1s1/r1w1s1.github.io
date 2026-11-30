@@ -1,0 +1,12 @@
+baseURL = 'https://r1w1s1.github.io/'
+locale = 'en'
+title = '~/writings'
+contentDir = '.build/content'
+resourceDir = '.build/resources'
+disableKinds = ['taxonomy', 'term', 'section']
+
+[outputs]
+home = ['HTML', 'RSS']
+
+[markup.highlight]
+codeFences = false
