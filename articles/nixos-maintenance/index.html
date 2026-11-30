@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NixOS Maintenance Quick Reference | ~/writings</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="~/writings" href="/index.xml">
+</head>
+<body>
+  <main>
+    
+<nav aria-label="Home"><a href="/">← ~/writings</a></nav>
+<article>
+  <h1 id="nixos-maintenance-quick-reference">NixOS Maintenance Quick Reference</h1>
+<p>As a long-time Linux user who recently adopted NixOS, I wanted a concise reference for everyday system maintenance — something practical, minimal, and easy to consult.</p>
+<p>This quick reference covers the essential commands for maintaining a channel-based NixOS system.</p>
+<h2 id="system-updates">System updates</h2>
+<p><strong><code>nixos-version</code></strong> — Show the current NixOS version.</p>
+<p><strong><code>sudo nix-channel --list</code></strong> — List configured system channels.</p>
+<p><strong><code>sudo nix-channel --update</code></strong> — Update system channels.</p>
+<p><strong><code>sudo nixos-rebuild dry-build</code></strong> — Preview required builds and downloads.</p>
+<p><strong><code>sudo nixos-rebuild switch</code></strong> — Build and activate the updated system.</p>
+<p><strong><code>sudo nixos-rebuild switch --upgrade</code></strong> — Update and rebuild in one step.</p>
+<h2 id="configuration-management">Configuration management</h2>
+<p><strong><code>sudo vim /etc/nixos/configuration.nix</code></strong> — Edit the system configuration.</p>
+<p><strong><code>sudo nixfmt /etc/nixos/configuration.nix</code></strong> — Format the configuration (requires nixfmt).</p>
+<p><strong><code>nix-instantiate --parse /etc/nixos/configuration.nix &gt;/dev/null</code></strong> — Validate configuration syntax.</p>
+<p><strong><code>sudo nix-instantiate '&lt;nixpkgs/nixos&gt;' -A system</code></strong> — Evaluate the system configuration.</p>
+<p><strong><code>sudo nixos-rebuild build</code></strong> — Build without activating.</p>
+<p><strong><code>sudo nixos-rebuild switch</code></strong> — Build and activate the configuration.</p>
+<h2 id="system-generations">System generations</h2>
+<p><strong><code>sudo nixos-rebuild list-generations</code></strong> — List system generations.</p>
+<p><strong><code>sudo nixos-rebuild switch --rollback</code></strong> — Roll back to the previous generation.</p>
+<p><strong><code>sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations 42 43 44</code></strong> — Delete specific generations (verify generation numbers first).</p>
+<p><strong><code>sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot</code></strong> — Refresh boot entries without rebuilding.</p>
+<h2 id="garbage-collection-and-storage-optimization">Garbage collection and storage optimization</h2>
+<p><strong><code>sudo nix-collect-garbage</code></strong> — Collect unreachable store paths while preserving generations.</p>
+<p><strong><code>sudo nix-collect-garbage -d</code></strong> — Delete old profile generations and collect garbage.</p>
+<p><strong><code>sudo nix-collect-garbage --delete-older-than 7d</code></strong> — Delete generations older than seven days and collect garbage.</p>
+<p><strong><code>sudo nix-store --optimise</code></strong> — Deduplicate identical store files using hard links.</p>
+<p><strong><code>sudo du -sh /nix/store</code></strong> — Check Nix store disk usage.</p>
+<p>Warning: Deleted generations are no longer available for rollback. Refresh boot entries after deleting system generations. Automatic age-based garbage collection may also remove older generations you intended to keep.</p>
+<h2 id="references">References</h2>
+<p>I also contributed this quick reference to the official NixOS Wiki:</p>
+<p><a href="https://wiki.nixos.org/wiki/NixOS_Maintenance_Quick_Reference">https://wiki.nixos.org/wiki/NixOS_Maintenance_Quick_Reference</a></p>
+<p>Useful resources:</p>
+<ul>
+<li>
+<p>NixOS Packages: <a href="https://search.nixos.org/packages">https://search.nixos.org/packages</a></p>
+</li>
+<li>
+<p>NixOS Options: <a href="https://search.nixos.org/options">https://search.nixos.org/options</a></p>
+</li>
+<li>
+<p>NixOS Manual: <a href="https://nixos.org/manual/nixos/stable/">https://nixos.org/manual/nixos/stable/</a></p>
+</li>
+</ul>
+<p>Keep it simple.</p>
+
+</article>
+
+  </main>
+</body>
+</html>
