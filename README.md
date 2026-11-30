@@ -36,6 +36,7 @@ Run inside the Nix shell, from the website directory:
 make build       # Generate public/
 make preview     # Serve http://127.0.0.1:1313/; Ctrl+C to stop
 make prepare     # Refresh documents after editing writing
+make publish     # Build and push the static site to gh-pages via SSH
 make clean       # Remove generated files
 ```
 
@@ -52,13 +53,20 @@ cleaning. Override the source path with `make build WRITING=/path/to/writing`.
 Keep filenames stable to preserve URLs. Link to documents using
 `/articles/<filename>/` or `/papers/<filename>/`, without the `.md` extension.
 
-## Publication
+## Publishing
 
-`master` contains website sources. The future `gh-pages` branch will contain only
-the generated site from `public/`, served at <https://r1w1s1.github.io/>.
+Commit and push changes in both repositories, stop the preview, then run
+`make publish`. Both working trees must be clean, and the website must be on
+`master` with an SSH `origin`.
 
-GitHub Pages and deployment are not configured yet. Pushing either repository's
-`master` branch does not publish the website.
+The target builds production output and uses a separate temporary Git worktree
+to commit only the static files and `.nojekyll` to `gh-pages`. It pushes without
+force and removes the worktree on success; unchanged output creates no commit.
+If a worktree is preserved after a failure, its location is printed for recovery.
+
+GitHub Pages serves the root of `gh-pages` at <https://r1w1s1.github.io/>.
+Pushing `master` alone does not update the public site. Deployment may take a
+few minutes after `make publish`.
 
 ## Feeds
 
