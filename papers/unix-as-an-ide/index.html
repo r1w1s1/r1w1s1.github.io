@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IDEs, Unix, and the Old Workflow That Never Went Away | ~/writings</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="~/writings" href="/index.xml">
+</head>
+<body>
+  <main>
+    
+<nav aria-label="Home"><a href="/">← ~/writings</a></nav>
+<article>
+  <h1 id="ides-unix-and-the-old-workflow-that-never-went-away">IDEs, Unix, and the Old Workflow That Never Went Away</h1>
+<h2 id="tldr">TL;DR</h2>
+<p>Unix already solved many &ldquo;IDE problems&rdquo; decades ago using small cooperating tools instead of one large application.</p>
+<p>bash + coreutils + less + tmux + nvi already form a complete and focused development environment for many Unix workflows.</p>
+<p>The shell becomes the workspace, the terminal manages sessions, and the editor remains small and predictable.</p>
+<h2 id="overview">OVERVIEW</h2>
+<p>Every few years the Linux and Unix world rediscovers the same idea: combining navigation, editing, search, and shell interaction into a single environment.</p>
+<p>Modern IDEs and editors such as VSCode, Neovim, or heavily customized Vim setups provide integrated file trees, plugins, syntax engines, language servers, terminals, Git interfaces, fuzzy finders, and many other features.</p>
+<p>For many users this is useful.</p>
+<p>But for many older Unix users, system administrators, BSD users, Slackware users, and shell-oriented workflows, this idea is not new at all.</p>
+<p>Unix already solved most of these problems decades ago.</p>
+<p>The difference is that Unix solved them using many small tools instead of one large application.</p>
+<h2 id="the-unix-way">THE UNIX WAY</h2>
+<p>Traditional Unix systems separate responsibilities.</p>
+<p>One tool edits text. Another searches. Another displays output. Another manages sessions. The shell itself becomes the navigation layer.</p>
+<p>Examples:</p>
+<pre><code>ls
+
+cd
+
+cat
+
+less
+
+grep
+
+find
+
+vi/nvi
+
+tmux
+
+ssh
+</code></pre>
+<p>These tools cooperate through the shell.</p>
+<p>This model is simple, modular, and durable.</p>
+<p>If one component changes, the rest of the workflow remains intact.</p>
+<h2 id="the-shell-as-the-file-manager">THE SHELL AS THE FILE MANAGER</h2>
+<p>Modern editors often advertise integrated file trees as a major feature.</p>
+<p>Unix systems already solved navigation long ago using:</p>
+<pre><code>cd
+
+ls
+
+shell completion
+
+wildcards
+
+find
+</code></pre>
+<p>For many Unix users, the shell itself is the file manager.</p>
+<p>The workflow becomes:</p>
+<pre><code>cd project
+
+ls
+
+less README
+
+nvi script.sh
+</code></pre>
+<p>Simple. Fast. Predictable.</p>
+<p>Many experienced users eventually discover that they rarely need a separate graphical file browser or integrated IDE sidebar.</p>
+<p>The shell already provides direct access to the filesystem.</p>
+<h2 id="readers-vs-editors">READERS VS EDITORS</h2>
+<p>One old Unix lesson is that viewing a file and editing a file are not the same activity.</p>
+<p>Many newer users open everything directly inside Vim or another editor. Older Unix users often separate these actions:</p>
+<pre><code>less file.txt
+
+cat config.conf
+
+grep keyword file
+</code></pre>
+<p>and only then:</p>
+<pre><code>vi file
+</code></pre>
+<p>This distinction reduces mental overhead.</p>
+<p>Opening an editor suggests modification. Opening less suggests inspection.</p>
+<p>This separation remains surprisingly efficient.</p>
+<h2 id="tmux-screen-and-session-oriented-work">TMUX, SCREEN, AND SESSION-ORIENTED WORK</h2>
+<p>One important part of the traditional Unix workflow is the terminal multiplexer.</p>
+<p>Tools such as:</p>
+<pre><code>screen
+
+tmux
+</code></pre>
+<p>allow the shell environment itself to become persistent.</p>
+<p>Instead of the editor managing projects, tabs, workspaces, and terminal panels, the terminal multiplexer manages sessions while the editor remains small and focused.</p>
+<p>This creates a different model from modern IDEs:</p>
+<pre><code>tmux manages windows and sessions
+
+shell manages commands and navigation
+
+less/cat inspect files
+
+nvi edits text
+</code></pre>
+<p>Each tool stays relatively small and specialized.</p>
+<p>This model also works naturally over SSH and remote systems, which is one reason it remains common among Unix and infrastructure users.</p>
+<h2 id="the-editor-as-a-tool">THE EDITOR AS A TOOL</h2>
+<p>Historically, vi was often used as a text editor and not as a complete workspace.</p>
+<p>The workflow was frequently:</p>
+<pre><code>find file
+
+open file
+
+edit
+
+save
+
+exit
+</code></pre>
+<p>The shell remained the center of the environment.</p>
+<p>This differs from the modern IDE model where the editor becomes the entire workspace:</p>
+<pre><code>project tree
+
+plugin manager
+
+debugger
+
+Git interface
+
+language server
+
+integrated terminal
+
+workspace state
+</code></pre>
+<p>For some developers this is extremely productive.</p>
+<p>For others it introduces complexity, maintenance, distraction, and a constant need for configuration.</p>
+<h2 id="why-some-users-return-to-small-tools">WHY SOME USERS RETURN TO SMALL TOOLS</h2>
+<p>Many long-time Vim users eventually discover that they spend more time configuring the editor than editing text.</p>
+<p>Plugins accumulate. Configuration grows. Startup slows. The editor becomes a hobby itself.</p>
+<p>This is not necessarily bad. Some people enjoy building editor environments.</p>
+<p>But others eventually prefer:</p>
+<pre><code>stability
+
+simplicity
+
+fast startup
+
+low memory usage
+
+fewer dependencies
+
+fewer moving parts
+
+more focus
+</code></pre>
+<p>This is one reason why editors such as nvi still appeal to some users.</p>
+<h2 id="nvi-and-the-bsd-tradition">NVI AND THE BSD TRADITION</h2>
+<p>nvi remains close to the historical BSD vi lineage.</p>
+<p>It is small, stable, predictable, and conservative.</p>
+<p>It does not try to become an IDE.</p>
+<p>BSD systems used nvi as the default vi implementation for many years. Even today its philosophy still reflects the old Unix model:</p>
+<pre><code>edit text efficiently
+
+avoid unnecessary complexity
+
+remain stable for decades
+</code></pre>
+<p>For users working mostly with:</p>
+<pre><code>shell scripts
+
+YAML
+
+configuration files
+
+infrastructure code
+
+remote systems
+
+documentation
+</code></pre>
+<p>this remains entirely practical.</p>
+<h2 id="bash-coreutils-and-nvi-as-an-ide">BASH, COREUTILS, AND NVI AS AN IDE</h2>
+<p>Modern development environments often centralize every activity into a single graphical application.</p>
+<p>The traditional Unix model distributes these activities across the system itself.</p>
+<p>In practice, many Unix users already work inside a complete environment formed by:</p>
+<pre><code>bash
+
+coreutils
+
+less
+
+grep
+
+find
+
+tmux
+
+nvi
+</code></pre>
+<p>The shell becomes the workspace. The terminal becomes the session manager. The editor edits text. The rest of the operating system provides the surrounding tools.</p>
+<p>For some users this feels lighter, calmer, and more focused than modern IDE workflows.</p>
+<h2 id="related-documents">RELATED DOCUMENTS</h2>
+<p>The workflow described in this document connects naturally with:</p>
+<pre><code>USING NVI AS A MINIMAL AND FAST TEXT EDITOR
+
+  [https://raw.githubusercontent.com/r1w1s1/code-notes/master/notes/NVI\_Editor\_Guide.txt](https://raw.githubusercontent.com/r1w1s1/code-notes/master/notes/NVI_Editor_Guide.txt)
+
+MY TMUX SETUP
+
+  [https://raw.githubusercontent.com/r1w1s1/code-notes/master/notes/My\_TMUX\_Setup.txt](https://raw.githubusercontent.com/r1w1s1/code-notes/master/notes/My_TMUX_Setup.txt)
+</code></pre>
+<p>These documents describe the editor and terminal workflow used alongside the shell-centered Unix approach discussed here.</p>
+<h2 id="conclusion">CONCLUSION</h2>
+<p>IDEs solve real problems. Large projects often benefit from indexing, language servers, integrated debugging, and deep code analysis.</p>
+<p>But Unix already provided another answer long ago:</p>
+<pre><code>many small tools cooperating together
+</code></pre>
+<p>For some users this older model still feels faster, calmer, and easier to maintain.</p>
+<p>The goal is not nostalgia. The goal is choosing tools that disappear into the background and allow work to happen.</p>
+<p>Sometimes a shell, a file manager, less, and a small vi clone are still enough.</p>
+
+</article>
+
+  </main>
+</body>
+</html>

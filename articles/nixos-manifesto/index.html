@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NixOS is not just a distro — it&#39;s a manifesto. | ~/writings</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="~/writings" href="/index.xml">
+</head>
+<body>
+  <main>
+    
+<nav aria-label="Home"><a href="/">← ~/writings</a></nav>
+<article>
+  <h1 id="nixos-is-not-just-a-distro--its-a-manifesto">NixOS is not just a distro — it&rsquo;s a manifesto.</h1>
+<p>For decades, administering a Unix or Linux system has meant progressively building its state. We install packages, edit configuration files, enable services, and perform upgrades.</p>
+<p>Every operation leaves its mark. Over time, the operating system becomes, in part, a product of its own history.</p>
+<p>Is this the only way to think about an operating system?</p>
+<h2 id="the-roots-of-declarative-thinking">THE ROOTS OF DECLARATIVE THINKING</h2>
+<p>Declarative thinking predates Unix itself.</p>
+<p>In 1958, John McCarthy presented &ldquo;Programs with Common Sense&rdquo; (published in 1959), an early exploration of how computers could reason from logical statements and derive conclusions from them. It anticipated a central idea of declarative programming: describing what we want rather than specifying every step required to achieve it.</p>
+<p>Within the Unix tradition itself, we find a familiar example: make, developed by Stuart Feldman at Bell Labs in the 1970s and described in his 1979 paper.</p>
+<p>With make, we declare targets and their dependencies. The tool determines which operations are necessary to achieve the desired result, even though its recipes still rely on imperative commands.</p>
+<p>Declarative thinking is not foreign to the Unix world.</p>
+<p>It is part of its history.</p>
+<h2 id="the-path-taken-by-linux-distributions">THE PATH TAKEN BY LINUX DISTRIBUTIONS</h2>
+<p>With the rise of Linux distributions in the 1990s, a predominantly imperative model of administration became the norm, built around incremental changes to mutable systems.</p>
+<p>Despite differences in package management and init systems, the underlying workflow remained largely the same: modifying an existing state through successive operations. Individual configuration files might be declarative, yet the system as a whole remained dependent on its history.</p>
+<p>Two initially identical machines can gradually diverge over time, a phenomenon known as configuration drift.</p>
+<p>This is a consequence of the administration model itself.</p>
+<h2 id="the-declarative-shift">THE DECLARATIVE SHIFT</h2>
+<p>In 2008, Eelco Dolstra and Andres Löh presented &ldquo;NixOS: A Purely Functional Linux Distribution&rdquo;.</p>
+<p>Building upon the Nix package manager, their proposal extended the principles of purely functional programming to the configuration of an entire operating system.</p>
+<p>Instead of modifying system components in place, we describe the desired configuration and build the system from that specification. System generations reference immutable components, allowing previous configurations to be restored.</p>
+<p>Reproducibility, dependency isolation, and rollback are central to how the system is constructed and managed.</p>
+<p>Mutable state still exists, but the system&rsquo;s definition becomes more clearly separated from its persistent data.</p>
+<h2 id="a-reinterpretation-of-the-unix-philosophy">A REINTERPRETATION OF THE UNIX PHILOSOPHY</h2>
+<p>After more than two decades of using Slackware, I found in NixOS a radically different approach to system administration. Yet many of the ideas that drew me to Unix remain familiar.</p>
+<p>Unix taught us how to compose tools.</p>
+<p>NixOS teaches us how to compose systems.</p>
+<p>The Nix language and its unconventional filesystem layout introduce real complexity. However, a steeper learning curve does not necessarily translate into greater operational complexity. The initial effort of learning a declarative model can simplify the long-term administration and maintenance of a system.</p>
+<p>Its emphasis on composability, explicit dependencies, and predictable behavior offers a different perspective on the Unix philosophy. Simplicity can also come from making complexity explicit and manageable.</p>
+<p>Perhaps the deepest shift is not between NixOS and Unix, but between the administrator and the machine: moving from managing what a system has been to defining what it should be.</p>
+<p>That is why I see NixOS not merely as a Linux distribution, but as a manifesto.</p>
+<h2 id="references">REFERENCES</h2>
+<p>[1] John McCarthy.</p>
+<p>Programs with Common Sense.</p>
+<p>Presented in 1958, published in 1959.</p>
+<p>[2] Stuart I. Feldman.</p>
+<p>Make — A Program for Maintaining Computer Programs.</p>
+<p>Software: Practice and Experience, 1979.</p>
+<p>[3] Eelco Dolstra and Andres Löh.</p>
+<p>NixOS: A Purely Functional Linux Distribution.</p>
+<p>ICFP, 2008.</p>
+
+</article>
+
+  </main>
+</body>
+</html>

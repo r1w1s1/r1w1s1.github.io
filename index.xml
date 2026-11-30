@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>~/writings</title>
+		<link>https://r1w1s1.github.io/</link>
+		<description>Recent content on ~/writings</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 30 Nov 2026 18:50:40 -0300</lastBuildDate>
+		
+			<atom:link href="https://r1w1s1.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>IDEs, Unix, and the Old Workflow That Never Went Away</title>
+				<link>https://r1w1s1.github.io/papers/unix-as-an-ide/</link>
+				<pubDate>Mon, 30 Nov 2026 18:50:40 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/papers/unix-as-an-ide/</guid>
+				<description>&lt;h1 id=&#34;ides-unix-and-the-old-workflow-that-never-went-away&#34;&gt;IDEs, Unix, and the Old Workflow That Never Went Away&lt;/h1&gt;&#xA;&lt;h2 id=&#34;tldr&#34;&gt;TL;DR&lt;/h2&gt;&#xA;&lt;p&gt;Unix already solved many &amp;ldquo;IDE problems&amp;rdquo; decades ago using small cooperating tools instead of one large application.&lt;/p&gt;&#xA;&lt;p&gt;bash + coreutils + less + tmux + nvi already form a complete and focused development environment for many Unix workflows.&lt;/p&gt;&#xA;&lt;p&gt;The shell becomes the workspace, the terminal manages sessions, and the editor remains small and predictable.&lt;/p&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;OVERVIEW&lt;/h2&gt;&#xA;&lt;p&gt;Every few years the Linux and Unix world rediscovers the same idea: combining navigation, editing, search, and shell interaction into a single environment.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>NVI Was Not Written to Improve Vi. It Was Written so Vi Could Survive.</title>
+				<link>https://r1w1s1.github.io/papers/why-nvi-exists/</link>
+				<pubDate>Mon, 30 Nov 2026 18:50:40 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/papers/why-nvi-exists/</guid>
+				<description>&lt;h1 id=&#34;nvi-was-not-written-to-improve-vi-it-was-written-so-vi-could-survive&#34;&gt;NVI Was Not Written to Improve Vi. It Was Written so Vi Could Survive.&lt;/h1&gt;&#xA;&lt;h2 id=&#34;tldr&#34;&gt;TL;DR&lt;/h2&gt;&#xA;&lt;p&gt;nvi exists because the original vi could not be freely redistributed.&lt;/p&gt;&#xA;&lt;p&gt;BSD needed a legally clean vi that behaved exactly like the original. Keith Bostic reimplemented vi to preserve compatibility, not to change the user experience.&lt;/p&gt;&#xA;&lt;p&gt;nvi is vi, rebuilt so the standard Unix editor could survive.&lt;/p&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;OVERVIEW&lt;/h2&gt;&#xA;&lt;p&gt;nvi exists because the original vi could not be shipped.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Understanding Slackware’s Philosophy</title>
+				<link>https://r1w1s1.github.io/papers/understanding-slackware-philosophy/</link>
+				<pubDate>Mon, 30 Nov 2026 18:50:40 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/papers/understanding-slackware-philosophy/</guid>
+				<description>&lt;h1 id=&#34;understanding-slackwares-philosophy&#34;&gt;Understanding Slackware’s Philosophy&lt;/h1&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;OVERVIEW&lt;/h2&gt;&#xA;&lt;p&gt;Slackware is one of the oldest surviving GNU/Linux distributions. Rather than chasing trends or rapid change, Slackware has always prioritized simplicity, transparency, and long-term stability.&lt;/p&gt;&#xA;&lt;p&gt;This document explains the design philosophy behind Slackware, the trade-offs it makes, and why those choices still matter today.&lt;/p&gt;&#xA;&lt;h2 id=&#34;historical-context&#34;&gt;HISTORICAL CONTEXT&lt;/h2&gt;&#xA;&lt;p&gt;Slackware was first released in 1993 and has been maintained since then by Patrick Volkerding.&lt;/p&gt;&#xA;&lt;p&gt;Unlike many modern distributions, Slackware did not evolve around corporate backing, strict release schedules, or large development teams. Instead, it follows a Benevolent Dictator For Life (BDFL) model, where final technical decisions are made by a single, long-term maintainer.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Wayland, X11, and the Trade-offs of Minimalism</title>
+				<link>https://r1w1s1.github.io/papers/understanding-wayland-x11-and-minimalism/</link>
+				<pubDate>Mon, 30 Nov 2026 18:50:40 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/papers/understanding-wayland-x11-and-minimalism/</guid>
+				<description>&lt;h1 id=&#34;wayland-x11-and-the-trade-offs-of-minimalism&#34;&gt;Wayland, X11, and the Trade-offs of Minimalism&lt;/h1&gt;&#xA;&lt;h2 id=&#34;tldr&#34;&gt;TL;DR&lt;/h2&gt;&#xA;&lt;p&gt;Wayland’s core protocol is small and well-defined, but the surrounding ecosystem is large, fast-moving, and complex. This shifts responsibility upward into compositors and related components, increasing maintenance costs for small projects.&lt;/p&gt;&#xA;&lt;p&gt;Minimal systems like X11, dwm, st, and doas succeed because they have clear scope, stable interfaces, and a well-defined notion of correctness. For users who value predictability and long-term sustainability, X11 (or XLibre) remains a valid and pragmatic choice today.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Window Manager Agnostic Workflows</title>
+				<link>https://r1w1s1.github.io/papers/window-manager-agnostic-workflows/</link>
+				<pubDate>Mon, 30 Nov 2026 18:50:40 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/papers/window-manager-agnostic-workflows/</guid>
+				<description>&lt;h1 id=&#34;window-manager-agnostic-workflows&#34;&gt;Window Manager Agnostic Workflows&lt;/h1&gt;&#xA;&lt;h2 id=&#34;tldr&#34;&gt;TL;DR&lt;/h2&gt;&#xA;&lt;p&gt;A desktop workflow does not need to be tightly coupled to a specific window manager.&lt;/p&gt;&#xA;&lt;p&gt;By separating keybindings, launchers, and helper scripts from the WM itself, it becomes possible to switch between dwm, progman, cwm, fvwm, or other WMs while preserving the same keyboard workflow and muscle memory.&lt;/p&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;OVERVIEW&lt;/h2&gt;&#xA;&lt;p&gt;Many lightweight window managers provide their own systems for:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;keybindings&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;menus&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;launchers&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&#xA;&lt;p&gt;desktop actions&lt;/p&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Historically this made sense.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>NixOS is not just a distro — it&#39;s a manifesto.</title>
+				<link>https://r1w1s1.github.io/articles/nixos-manifesto/</link>
+				<pubDate>Mon, 30 Nov 2026 18:27:25 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/articles/nixos-manifesto/</guid>
+				<description>&lt;h1 id=&#34;nixos-is-not-just-a-distro--its-a-manifesto&#34;&gt;NixOS is not just a distro — it&amp;rsquo;s a manifesto.&lt;/h1&gt;&#xA;&lt;p&gt;For decades, administering a Unix or Linux system has meant progressively building its state. We install packages, edit configuration files, enable services, and perform upgrades.&lt;/p&gt;&#xA;&lt;p&gt;Every operation leaves its mark. Over time, the operating system becomes, in part, a product of its own history.&lt;/p&gt;&#xA;&lt;p&gt;Is this the only way to think about an operating system?&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-roots-of-declarative-thinking&#34;&gt;THE ROOTS OF DECLARATIVE THINKING&lt;/h2&gt;&#xA;&lt;p&gt;Declarative thinking predates Unix itself.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>NixOS Maintenance Quick Reference</title>
+				<link>https://r1w1s1.github.io/articles/nixos-maintenance/</link>
+				<pubDate>Mon, 30 Nov 2026 18:27:25 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/articles/nixos-maintenance/</guid>
+				<description>&lt;h1 id=&#34;nixos-maintenance-quick-reference&#34;&gt;NixOS Maintenance Quick Reference&lt;/h1&gt;&#xA;&lt;p&gt;As a long-time Linux user who recently adopted NixOS, I wanted a concise reference for everyday system maintenance — something practical, minimal, and easy to consult.&lt;/p&gt;&#xA;&lt;p&gt;This quick reference covers the essential commands for maintaining a channel-based NixOS system.&lt;/p&gt;&#xA;&lt;h2 id=&#34;system-updates&#34;&gt;System updates&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;code&gt;nixos-version&lt;/code&gt;&lt;/strong&gt; — Show the current NixOS version.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;code&gt;sudo nix-channel --list&lt;/code&gt;&lt;/strong&gt; — List configured system channels.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;code&gt;sudo nix-channel --update&lt;/code&gt;&lt;/strong&gt; — Update system channels.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;&lt;code&gt;sudo nixos-rebuild dry-build&lt;/code&gt;&lt;/strong&gt; — Preview required builds and downloads.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

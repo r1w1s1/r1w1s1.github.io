@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayland, X11, and the Trade-offs of Minimalism | ~/writings</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="~/writings" href="/index.xml">
+</head>
+<body>
+  <main>
+    
+<nav aria-label="Home"><a href="/">← ~/writings</a></nav>
+<article>
+  <h1 id="wayland-x11-and-the-trade-offs-of-minimalism">Wayland, X11, and the Trade-offs of Minimalism</h1>
+<h2 id="tldr">TL;DR</h2>
+<p>Wayland’s core protocol is small and well-defined, but the surrounding ecosystem is large, fast-moving, and complex. This shifts responsibility upward into compositors and related components, increasing maintenance costs for small projects.</p>
+<p>Minimal systems like X11, dwm, st, and doas succeed because they have clear scope, stable interfaces, and a well-defined notion of correctness. For users who value predictability and long-term sustainability, X11 (or XLibre) remains a valid and pragmatic choice today.</p>
+<h2 id="overview">OVERVIEW</h2>
+<p>This document collects and organizes a set of arguments around Wayland, X11, minimal window managers, and long-term system maintainability.</p>
+<p>It was motivated by a public discussion that began with the GNU/Linux vs Linux naming debate, and gradually expanded into related topics such as sudo vs doas, X11 vs Wayland, and broader questions about minimalism, scope, and long-term system maintainability.</p>
+<p>As often happens in technical discussions, the naming debate served as an entry point to deeper questions about design philosophy, ecosystem complexity, and the trade-offs between stability and rapid evolution, particularly from the perspective of BSD projects and minimal Unix workflows.</p>
+<p>Original discussion (context only): <a href="https://swiss.social/@LukePhilipps/115973122695310819">https://swiss.social/@LukePhilipps/115973122695310819</a></p>
+<p>Rather than replying inline, this text presents the arguments in a stable, standalone form. The goal is not to advocate for or against any single technology, but to document trade-offs that are often lost in fast-moving online discussions.</p>
+<p>The focus is on scope, correctness, ecosystem complexity, and sustainability over time, using concrete examples such as dwm, st, doas, wlroots, and dwl.</p>
+<h2 id="purpose-of-this-document">PURPOSE OF THIS DOCUMENT</h2>
+<p>This document aims to explain why minimal, stable systems such as X11, dwm, and st remain valid and attractive choices for many users, despite the availability of newer technologies like Wayland.</p>
+<p>It is not an argument against Wayland, nor a claim that newer systems are inherently flawed. Instead, it documents the trade-offs involved in different design approaches, with a focus on scope, stability, and long-term maintainability.</p>
+<p>In particular, this document explores how minimalism can succeed when a project has clear objectives and a well-defined notion of correctness, and how the same minimalism can introduce costs when complexity is shifted to higher layers or external ecosystems.</p>
+<p>The goal is to provide a calm, experience-based perspective grounded in real systems, real projects, and real maintenance constraints.</p>
+<h2 id="who-this-is-for">WHO THIS IS FOR</h2>
+<p>This document is intended for:</p>
+<ul>
+<li>
+<p>small teams and individual maintainers</p>
+</li>
+<li>
+<p>BSD developers and users</p>
+</li>
+<li>
+<p>users of minimal window managers</p>
+</li>
+</ul>
+<p>(dwm, pekwm, and similar)</p>
+<ul>
+<li>those evaluating X11 vs Wayland</li>
+</ul>
+<p>for long-term or low-churn systems</p>
+<ul>
+<li>readers interested in system design</li>
+</ul>
+<p>philosophy and long-lived interfaces</p>
+<h2 id="arguments">ARGUMENTS</h2>
+<p>Minimalism is often misunderstood as the absence of complexity. In practice, minimalism is about defining clear objectives, strict scope, and a precise notion of correctness. When done well, it produces systems that are stable, predictable, and maintainable over long periods of time.</p>
+<p>Projects such as dwm and st are examples of successful minimalism. They are small not because features were removed arbitrarily, but because their goals are explicit and limited. Each project defines clearly what problem it solves and, just as importantly, what it does not attempt to solve. This scope discipline keeps responsibility contained within the project itself.</p>
+<p>The sudo vs doas comparison illustrates the same idea. sudo grew large over decades due to accumulated compatibility requirements, enterprise integrations, policy layers, plugins, and edge cases. doas takes a different approach: it solves a narrower problem, keeps the codebase small and auditable, and accepts reduced flexibility as a conscious trade-off.</p>
+<p>Wayland introduces a different kind of minimalism. The Wayland protocol itself is small and well-scoped, but it deliberately avoids defining large parts of the display system that were historically handled by the X server. As a result, responsibility is shifted upward into compositors and surrounding components.</p>
+<p>This leads to an ecosystem where complexity does not disappear, but instead moves outward. Compositors, libraries, protocol extensions, portals, PipeWire, GPU and DRM assumptions, and session management all become part of the effective display stack. While each component may be reasonable in isolation, their combined rate of change creates friction.</p>
+<p>The paradox is that Wayland’s clean, minimal protocol can make building window managers harder rather than easier. Window managers and compositors must now implement functionality that was previously provided by the X server, increasing development effort and maintenance burden, especially for small projects.</p>
+<p>The dwl project provides a concrete example. dwl is intentionally minimal and closely modeled after dwm. However, it depends heavily on wlroots, which evolves rapidly. When wlroots changes frequently, even a small and clean compositor becomes difficult to maintain. The recent decision by the dwl maintainer to step back highlights the sustainability challenges created by this dependency chain.</p>
+<p>For projects with limited manpower, including many BSD projects, the primary difficulty is not the Wayland protocol itself, but the need to continuously track and adapt to changes in the surrounding layers. When interfaces do not stabilize, downstream projects spend most of their effort remaining compatible rather than improving functionality or reliability.</p>
+<p>X11 succeeded not because it was perfect, but because it eventually froze and became boring. Its interfaces stabilized, complexity was absorbed below window managers, and developers could rely on long-lived behavior. This stability enabled a wide ecosystem of small window managers and tools to thrive.</p>
+<p>Wayland may reach a similar level of stability in the future. Until then, choosing X11 or XLibre remains a reasonable and pragmatic decision for users whose workflows depend on predictability, minimalism with clear boundaries, and long-term sustainability.</p>
+<h2 id="conclusion">CONCLUSION</h2>
+<p>Minimalism is not free. It is a design choice that demands clear scope, disciplined boundaries, and an explicit understanding of where complexity belongs.</p>
+<p>Systems like dwm, st, doas, and X11 demonstrate that minimalism works best when responsibility is clearly contained and interfaces are allowed to stabilize.</p>
+<p>Wayland represents a different set of trade-offs. Its goals are valid, but the surrounding ecosystem has not yet reached the level of stability required for small teams and long-lived systems to adopt it without significant cost.</p>
+<p>Until that stabilization occurs, choosing boring, predictable systems remains a rational and defensible engineering decision.</p>
+
+</article>
+
+  </main>
+</body>
+</html>
