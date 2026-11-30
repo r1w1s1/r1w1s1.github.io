@@ -14,130 +14,98 @@
 <article>
   <h1 id="nvi-was-not-written-to-improve-vi-it-was-written-so-vi-could-survive">NVI Was Not Written to Improve Vi. It Was Written so Vi Could Survive.</h1>
 <h2 id="tldr">TL;DR</h2>
-<p>nvi exists because the original vi could not be freely redistributed.</p>
-<p>BSD needed a legally clean vi that behaved exactly like the original. Keith Bostic reimplemented vi to preserve compatibility, not to change the user experience.</p>
-<p>nvi is vi, rebuilt so the standard Unix editor could survive.</p>
-<h2 id="overview">OVERVIEW</h2>
-<p>nvi exists because the original vi could not be shipped.</p>
-<p>Not because vi was broken. Not because it needed improvement. But because it was not freely redistributable.</p>
-<p>This document explains why Keith Bostic reimplemented vi, why the editor was named nvi (&ldquo;New vi&rdquo;), and why this work mattered for BSD and modern Unix systems.</p>
-<h2 id="the-problem-with-vi">THE PROBLEM WITH VI</h2>
-<p>By the late 1980s, vi was the standard Unix editor.</p>
+<p><code>nvi</code> exists because the original <code>vi</code> could not be freely redistributed.</p>
+<p>BSD needed a legally clean <code>vi</code> that behaved exactly like the original. Keith Bostic reimplemented <code>vi</code> to preserve compatibility, not to change the user experience.</p>
+<p><code>nvi</code> is <code>vi</code>, rebuilt so the standard Unix editor could survive.</p>
+<h2 id="overview">Overview</h2>
+<p><code>nvi</code> exists because the original <code>vi</code> could not be shipped.</p>
+<p>Not because <code>vi</code> was broken. Not because it needed improvement. But because it was not freely redistributable.</p>
+<p>This document explains why Keith Bostic reimplemented <code>vi</code>, why the editor was named <code>nvi</code> (&ldquo;New vi&rdquo;), and why this work mattered for BSD and modern Unix systems.</p>
+<h2 id="the-problem-with-vi">The Problem With Vi</h2>
+<p>By the late 1980s, <code>vi</code> was the standard Unix editor.</p>
 <p>Its behavior defined expectations. Its commands defined muscle memory.</p>
-<p>However, vi&rsquo;s source code was not fully redistributable.</p>
-<p>The original vi/ex codebase remained tied to AT&amp;T Unix licensing, partly due to historical code relationships with ed and the original Unix source tree.</p>
+<p>However, <code>vi</code>&rsquo;s source code was not fully redistributable.</p>
+<p>The original <code>vi</code>/<code>ex</code> codebase remained tied to AT&amp;T Unix licensing, partly due to historical code relationships with <code>ed</code> and the original Unix source tree.</p>
 <p>For BSD, this was a hard blocker.</p>
 <p>A freely redistributable operating system could not ship a core tool that depended on proprietary source code.</p>
-<h2 id="bsd-needed-a-real-vi">BSD NEEDED A REAL VI</h2>
+<h2 id="bsd-needed-a-real-vi">BSD Needed a Real Vi</h2>
 <p>BSD did not want:</p>
 <ul>
-<li>
-<p>a partial replacement</p>
-</li>
-<li>
-<p>a feature-rich alternative</p>
-</li>
-<li>
-<p>a &ldquo;mostly compatible&rdquo; editor</p>
-</li>
+<li>a partial replacement</li>
+<li>a feature-rich alternative</li>
+<li>a &ldquo;mostly compatible&rdquo; editor</li>
 </ul>
-<p>It needed a real vi.</p>
+<p>It needed a real <code>vi</code>.</p>
 <p>Same commands. Same behavior. Same corner cases.</p>
 <p>And no legal restrictions.</p>
-<p>WHY THE NAME &ldquo;NVI&rdquo;</p>
-<p>The name nvi stands for &ldquo;New vi&rdquo;.</p>
+<h2 id="why-the-name-nvi">Why the Name &ldquo;NVI&rdquo;</h2>
+<p>The name <code>nvi</code> stands for &ldquo;New vi&rdquo;.</p>
 <p>The name was intentionally conservative.</p>
 <p>It did not signal a new editor model, a new interface, or a new philosophy. It simply marked a new implementation.</p>
-<p>From the user&rsquo;s point of view, nvi was meant to be vi.</p>
+<p>From the user&rsquo;s point of view, <code>nvi</code> was meant to be <code>vi</code>.</p>
 <p>The name distinguishes the codebase, not the editor.</p>
-<h2 id="keith-bostics-motivation">KEITH BOSTIC&rsquo;S MOTIVATION</h2>
-<p>Keith Bostic was not trying to redesign vi.</p>
+<h2 id="keith-bostics-motivation">Keith Bostic&rsquo;s Motivation</h2>
+<p>Keith Bostic was not trying to redesign <code>vi</code>.</p>
 <p>The goal was not to extend it, modernize it, or compete with other editors.</p>
 <p>The goal was to remove a constraint.</p>
-<p>BSD needed a vi implementation that was:</p>
+<p>BSD needed a <code>vi</code> implementation that was:</p>
 <ul>
-<li>
-<p>legally redistributable</p>
-</li>
-<li>
-<p>behaviorally correct</p>
-</li>
-<li>
-<p>suitable as a system default</p>
-</li>
+<li>legally redistributable</li>
+<li>behaviorally correct</li>
+<li>suitable as a system default</li>
 </ul>
 <p>The only viable solution was a clean reimplementation built on an independent codebase.</p>
-<h2 id="from-vi-clones-to-nvi">FROM VI CLONES TO NVI</h2>
-<p>Early work in the community showed that a clean vi-like editor was possible. Projects such as elvis demonstrated that vi behavior could be replicated without using AT&amp;T source code.</p>
+<h2 id="from-vi-clones-to-nvi">From Vi Clones to NVI</h2>
+<p>Early work in the community showed that a clean <code>vi</code>-like editor was possible. Projects such as <code>elvis</code> demonstrated that <code>vi</code> behavior could be replicated without using AT&amp;T source code.</p>
 <p>However, BSD required stricter guarantees than typical clones provided.</p>
-<p>Behavior had to match vi closely. POSIX compliance mattered. Subtle and undocumented behavior mattered.</p>
-<p>nvi evolved into its own implementation focused on these goals.</p>
-<h2 id="hidden-innovation-under-strict-constraints">HIDDEN INNOVATION UNDER STRICT CONSTRAINTS</h2>
-<p>While nvi was required to look identical to the original vi, its internal structure had to be completely redesigned.</p>
+<p>Behavior had to match <code>vi</code> closely. POSIX compliance mattered. Subtle and undocumented behavior mattered.</p>
+<p><code>nvi</code> evolved into its own implementation focused on these goals.</p>
+<h2 id="hidden-innovation-under-strict-constraints">Hidden Innovation Under Strict Constraints</h2>
+<p>While <code>nvi</code> was required to look identical to the original <code>vi</code>, its internal structure had to be completely redesigned.</p>
 <p>This was necessary both to avoid legal issues and to support long-term maintenance.</p>
 <p>Innovation was allowed only if it did not change observable behavior.</p>
-<p>The result was an editor that behaved like vi, but was internally cleaner and more maintainable.</p>
-<h2 id="reproducing-behavior">REPRODUCING BEHAVIOR</h2>
-<p>nvi was not only expected to work.</p>
-<p>It was expected to reproduce even subtle and undocumented behaviors of the original vi.</p>
-<p>If a sequence of keystrokes produced a specific result in AT&amp;T vi, nvi was expected to behave the same way.</p>
+<p>The result was an editor that behaved like <code>vi</code>, but was internally cleaner and more maintainable.</p>
+<h2 id="reproducing-behavior">Reproducing Behavior</h2>
+<p><code>nvi</code> was not only expected to work.</p>
+<p>It was expected to reproduce even subtle and undocumented behaviors of the original <code>vi</code>.</p>
+<p>If a sequence of keystrokes produced a specific result in AT&amp;T <code>vi</code>, <code>nvi</code> was expected to behave the same way.</p>
 <p>This included:</p>
 <ul>
-<li>
-<p>command behavior</p>
-</li>
-<li>
-<p>screen updates</p>
-</li>
-<li>
-<p>redraw logic</p>
-</li>
-<li>
-<p>interaction details</p>
-</li>
+<li>command behavior</li>
+<li>screen updates</li>
+<li>redraw logic</li>
+<li>interaction details</li>
 </ul>
 <p>In system tools, predictability mattered more than isolated correctness.</p>
-<h2 id="separation-of-engine-and-interface">SEPARATION OF ENGINE AND INTERFACE</h2>
-<p>One of the most important design decisions in nvi was separating the editing engine from the display logic.</p>
-<p>The original vi was tightly coupled to the terminal.</p>
-<p>nvi introduced a clearer boundary between core editing logic and screen handling.</p>
+<h2 id="separation-of-engine-and-interface">Separation of Engine and Interface</h2>
+<p>One of the most important design decisions in <code>nvi</code> was separating the editing engine from the display logic.</p>
+<p>The original <code>vi</code> was tightly coupled to the terminal.</p>
+<p><code>nvi</code> introduced a clearer boundary between core editing logic and screen handling.</p>
 <p>This improved portability, maintainability, and adaptability without changing user behavior.</p>
-<h2 id="why-this-mattered">WHY THIS MATTERED</h2>
-<p>Because of nvi:</p>
+<h2 id="why-this-mattered">Why This Mattered</h2>
+<p>Because of <code>nvi</code>:</p>
 <ul>
-<li>
-<p>BSD could ship a complete, redistributable system</p>
-</li>
-<li>
-<p>vi remained the standard editor</p>
-</li>
-<li>
-<p>user muscle memory was preserved</p>
-</li>
-<li>
-<p>fragmentation was avoided</p>
-</li>
+<li>BSD could ship a complete, redistributable system</li>
+<li><code>vi</code> remained the standard editor</li>
+<li>user muscle memory was preserved</li>
+<li>fragmentation was avoided</li>
 </ul>
-<p>nvi was not about changing vi.</p>
+<p><code>nvi</code> was not about changing <code>vi</code>.</p>
 <p>It was about preserving it.</p>
-<h2 id="why-i-still-use-nvi">WHY I STILL USE NVI</h2>
-<p>I use nvi not because it is modern, but because it is intentional.</p>
+<h2 id="why-i-still-use-nvi">Why I Still Use NVI</h2>
+<p>I use <code>nvi</code> not because it is modern, but because it is intentional.</p>
 <p>It exists for a specific reason. It respects established behavior. It avoids unnecessary reinvention.</p>
 <p>Like many Unix tools, it solves a concrete problem and gets out of the way.</p>
-<h2 id="note">NOTE</h2>
-<p>In a personal email exchange, Keith Bostic described how nvi came to be:</p>
-<pre><code>&quot;Nvi was one of the projects I never planned on doing,
-
- I just kind of backed into it accidentally.
-
- ...we realized that inside of the original vi there was
-
- a big chunk of the AT\&amp;T ed source code...
-
- I literally opened up an edit window that day,
-
- starting out with 'main(argc, argv)'.&quot;
-</code></pre>
+<h2 id="note">Note</h2>
+<p>In a personal email exchange, Keith Bostic described how <code>nvi</code> came to be:</p>
+<blockquote>
+<p>&ldquo;Nvi was one of the projects I never planned on doing,
+I just kind of backed into it accidentally.
+&hellip;we realized that inside of the original <code>vi</code> there was
+a big chunk of the AT&amp;T <code>ed</code> source code&hellip;
+I literally opened up an edit window that day,
+starting out with &lsquo;<code>main(argc, argv)</code>&rsquo;.&rdquo;</p>
+</blockquote>
 <p>Shared here with appreciation for the historical context.</p>
 
 </article>
