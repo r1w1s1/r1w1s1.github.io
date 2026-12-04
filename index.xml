@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 30 Nov 2026 22:32:09 -0300</lastBuildDate>
+			<lastBuildDate>Fri, 04 Dec 2026 20:27:39 -0300</lastBuildDate>
 		
 			<atom:link href="https://r1w1s1.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>NixOS: Why Choose Between Stable and Unstable When You Can Have Both?</title>
+				<link>https://r1w1s1.github.io/articles/nixos-stable-and-unstable/</link>
+				<pubDate>Fri, 04 Dec 2026 20:27:39 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/articles/nixos-stable-and-unstable/</guid>
+				<description>&lt;h1 id=&#34;nixos-why-choose-between-stable-and-unstable-when-you-can-have-both&#34;&gt;NixOS: Why Choose Between Stable and Unstable When You Can Have Both?&lt;/h1&gt;&#xA;&lt;p&gt;After 25 years of using Linux, NixOS still manages to surprise me.&lt;/p&gt;&#xA;&lt;p&gt;I&amp;rsquo;ve always liked having a stable system. But sometimes I want a newer application without upgrading the entire operating system or worrying about dependency conflicts.&lt;/p&gt;&#xA;&lt;p&gt;With NixOS, I can keep my system on stable and install individual packages from unstable.&lt;/p&gt;&#xA;&lt;p&gt;The inspiration came from &lt;a href=&#34;https://x.com/PseudoDionysos/status/2128889713054646545&#34;&gt;a conversation on X&lt;/a&gt;. I decided to test it on my ThinkPad X220, a laptop from 2011 with 4 GB of RAM, running NixOS 26.11 with XFCE.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Wayland Without Losing bspwm — A Pragmatic Experiment on NixOS</title>
 				<link>https://r1w1s1.github.io/articles/wayland-without-losing-bspwm/</link>

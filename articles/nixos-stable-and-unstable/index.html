@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NixOS: Why Choose Between Stable and Unstable When You Can Have Both? | ~/writings</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="~/writings" href="/index.xml">
+</head>
+<body>
+  <main>
+    
+<nav aria-label="Home"><a href="/">← ~/writings</a></nav>
+<article>
+  <h1 id="nixos-why-choose-between-stable-and-unstable-when-you-can-have-both">NixOS: Why Choose Between Stable and Unstable When You Can Have Both?</h1>
+<p>After 25 years of using Linux, NixOS still manages to surprise me.</p>
+<p>I&rsquo;ve always liked having a stable system. But sometimes I want a newer application without upgrading the entire operating system or worrying about dependency conflicts.</p>
+<p>With NixOS, I can keep my system on stable and install individual packages from unstable.</p>
+<p>The inspiration came from <a href="https://x.com/PseudoDionysos/status/2128889713054646545">a conversation on X</a>. I decided to test it on my ThinkPad X220, a laptop from 2011 with 4 GB of RAM, running NixOS 26.11 with XFCE.</p>
+<p>No flakes. Just channels and a few lines of configuration.</p>
+<h2 id="stable-and-unstable-together">Stable and unstable, together</h2>
+<p>First, I added the unstable channel:</p>
+<pre><code class="language-sh">sudo nix-channel --add https://channels.nixos.org/nixos-unstable unstable
+sudo nix-channel --update unstable
+</code></pre>
+<p>My system now had two channels:</p>
+<pre><code class="language-text">nixos https://channels.nixos.org/nixos-26.11
+unstable https://channels.nixos.org/nixos-unstable
+</code></pre>
+<p>Then I added the following to my <code>/etc/nixos/configuration.nix</code>. This is a simplified example to integrate into an existing configuration:</p>
+<pre><code class="language-nix">{ config, pkgs, ... }:
+
+let
+  unstable = import &lt;unstable&gt; {
+    system = pkgs.stdenv.hostPlatform.system;
+  };
+in
+{
+  environment.systemPackages = [
+    pkgs.bat
+    unstable.ripgrep
+  ];
+}
+</code></pre>
+<p>Notice how explicitly I can choose where each package comes from.</p>
+<p>Then:</p>
+<pre><code class="language-sh">sudo nixos-rebuild switch
+</code></pre>
+<p>The result:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Package</th>
+					<th>Stable</th>
+					<th>Unstable</th>
+					<th>Installed</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>bat</td>
+					<td>0.26.1</td>
+					<td>0.27.0</td>
+					<td>0.26.1</td>
+			</tr>
+			<tr>
+					<td>ripgrep</td>
+					<td>15.2.0</td>
+					<td>16.0.0</td>
+					<td>16.0.0</td>
+			</tr>
+	</tbody>
+</table>
+<p>Both applications worked, and my stable NixOS base remained unchanged.</p>
+<h2 id="what-happens-to-the-dependencies">What happens to the dependencies?</h2>
+<p>This was the part I really wanted to understand.</p>
+<p>Unlike traditional package layouts, Nix keeps package outputs in distinct paths under <code>/nix/store</code>. Different versions of a library can coexist without overwriting each other. Identical dependency outputs can be shared.</p>
+<p>Since the applications came from different nixpkgs revisions, I wondered whether they would use different versions of glibc.</p>
+<p>Instead, both used the exact same glibc output. They also shared the same PCRE2 library.</p>
+<p><img src="images/nixos-shared-dependencies.svg" alt="Stable bat and unstable ripgrep sharing glibc and PCRE2, with bat accessing PCRE2 through libgit2."></p>
+<p>Looking at their complete dependency closures, I found:</p>
+<ul>
+<li>bat: 17 store paths.</li>
+<li>ripgrep: 8 store paths.</li>
+<li>7 identical paths shared between them.</li>
+</ul>
+<p>Of the eight paths in ripgrep&rsquo;s closure, only ripgrep itself was absent from bat&rsquo;s closure.</p>
+<p>This will not necessarily happen with every combination of packages, but it demonstrates how Nix can accommodate different builds while sharing identical dependencies.</p>
+<h2 id="what-about-disk-space">What about disk space?</h2>
+<p>I measured the difference before and after the experiment.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Measurement</th>
+					<th style="text-align: right">Increase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Active system closure (NAR size)</td>
+					<td style="text-align: right">12.53 MiB</td>
+			</tr>
+			<tr>
+					<td>Allocated Nix store space</td>
+					<td style="text-align: right">634.24 MiB</td>
+			</tr>
+			<tr>
+					<td>Total filesystem usage</td>
+					<td style="text-align: right">636.52 MiB</td>
+			</tr>
+	</tbody>
+</table>
+<p>The active system closure grew by roughly 13 MiB. The larger filesystem increase covers the broader experiment, including acquiring the second channel and supporting build and activation operations.</p>
+<p>These measurements represent different things, and I did not isolate the cost of each operation.</p>
+<h2 id="can-i-still-roll-back">Can I still roll back?</h2>
+<p>Yes. I tested that too.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Generation</th>
+					<th>bat</th>
+					<th>ripgrep</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>5 (before)</td>
+					<td>Not installed</td>
+					<td>Not installed</td>
+			</tr>
+			<tr>
+					<td>6 (after)</td>
+					<td>0.26.1</td>
+					<td>16.0.0</td>
+			</tr>
+			<tr>
+					<td>5 (rollback)</td>
+					<td>Not installed</td>
+					<td>Not installed</td>
+			</tr>
+			<tr>
+					<td>6 (restored)</td>
+					<td>0.26.1</td>
+					<td>16.0.0</td>
+			</tr>
+	</tbody>
+</table>
+<p>I switched between the existing generations without rebooting, rebuilding, or downloading the packages again.</p>
+<p>The stable base remained unchanged throughout the experiment.</p>
+<p>Of course, system generations do not replace backups or roll back your personal files and databases.</p>
+<p>Be careful with <code>sudo nix-collect-garbage -d</code>: it can remove the generations you need for rollback.</p>
+<h2 id="updating-unstable-independently">Updating unstable independently</h2>
+<p>Whenever I want to request an update of the unstable channel, I can run:</p>
+<pre><code class="language-sh">sudo nix-channel --update unstable
+sudo nixos-rebuild switch
+</code></pre>
+<p>The stable channel is left untouched by the targeted channel update.</p>
+<p>I tested the update request, but the unstable channel had not advanced to a newer revision yet. Testing a real revision change remains a future experiment.</p>
+<p>Both channels need regular maintenance and security updates.</p>
+<h2 id="final-thoughts">Final thoughts</h2>
+<p>I would start with standalone applications rather than tightly coupled components such as graphics drivers, kernel modules, or desktop services.</p>
+<p>What I particularly like about this approach is the freedom to choose.</p>
+<p>I can keep my operating system on stable while selecting newer applications when I need them, without replacing the entire package set.</p>
+<p>And I can describe that choice in a few lines of configuration.</p>
+<p>After 25 years of using Linux, I find that pretty remarkable.</p>
+
+</article>
+
+  </main>
+</body>
+</html>
