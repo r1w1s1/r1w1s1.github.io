@@ -1,7 +1,7 @@
 # ~/writings
 
 Ricardson Williams's minimal personal website, built with Hugo and local HTML/CSS.
-No themes, JavaScript, frameworks, images, or external fonts.
+No themes, JavaScript, frameworks, or external fonts.
 
 ## Architecture
 
@@ -53,6 +53,11 @@ cleaning. Override the source path with `make build WRITING=/path/to/writing`.
 Keep filenames stable to preserve URLs. Link to documents using
 `/articles/<filename>/` or `/papers/<filename>/`, without the `.md` extension.
 
+For an article linking to `images/example.svg`, copy that asset unchanged into
+`static/articles/<filename>/images/`. Hugo serves it alongside the article URL,
+so the relative link works in both repositories. Copy companion formats there
+as needed; keep website assets synchronized with the writing originals.
+
 ## Publishing
 
 Commit and push changes in both repositories, stop the preview, then run
@@ -75,4 +80,5 @@ Hugo generates these automatically:
 - RSS: `/index.xml`
 - Sitemap: `/sitemap.xml`
 
-RSS dates reflect source commit dates, not original publication dates.
+RSS dates reflect source commit dates, not original publication dates. Documents
+without commit history use their source file modification time until committed.

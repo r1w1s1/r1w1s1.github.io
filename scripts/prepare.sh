@@ -22,13 +22,9 @@ for section in articles papers; do
             printf 'Expected a first-line H1 heading: %s\n' "$source" >&2
             exit 1
         }
-        # Use the source commit date for RSS, not an invented publication date.
+        # Use source history, or file modification time for uncommitted documents.
         date=$(git -C "$writing" log -1 --format=%cI -- "$section/${source##*/}")
-        test -n "$date" || date=$(git -C "$writing" log -1 --format=%cI)
-        test -n "$date" || {
-            printf 'No source commit date available: %s\n' "$source" >&2
-            exit 1
-        }
+        test -n "$date" || date=$(date --iso-8601=seconds --reference="$source")
         {
             printf '+++\ntitle = "%s"\ndate = %s\n+++\n\n' "$title" "$date"
             cat "$source"
