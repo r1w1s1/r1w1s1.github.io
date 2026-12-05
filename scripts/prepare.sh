@@ -11,6 +11,11 @@ for section in articles papers; do
     }
 done
 
+test -f "$writing/TEXT-MANIFEST.md" || {
+    printf 'Missing writing document: %s\n' "$writing/TEXT-MANIFEST.md" >&2
+    exit 1
+}
+
 rm -rf .build/content
 for section in articles papers; do
     mkdir -p ".build/content/$section"
@@ -31,3 +36,9 @@ for section in articles papers; do
         } > ".build/content/$section/${source##*/}"
     done
 done
+
+# Render the manifesto without including it in page listings or RSS.
+{
+    printf '+++\ntitle = "TEXT-MANIFEST"\nurl = "/text-manifest/"\noutputs = ["HTML"]\n[build]\nlist = "never"\nrender = "always"\n+++\n\n'
+    cat "$writing/TEXT-MANIFEST.md"
+} > .build/content/text-manifest.md
