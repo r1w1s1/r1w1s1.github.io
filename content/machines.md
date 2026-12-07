@@ -34,4 +34,5 @@ Topology:    2 cores, 4 threads
 Shell:       bash
 Desktop:     bspwm (XLibre)
 Memory:      4 GB
+Storage (/): 104 GiB
 {{< /machine-specs >}}
