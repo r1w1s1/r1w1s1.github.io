@@ -42,3 +42,6 @@ done
     printf '+++\ntitle = "TEXT-MANIFEST"\nurl = "/text-manifest/"\noutputs = ["HTML"]\n[build]\nlist = "never"\nrender = "always"\n+++\n\n'
     cat "$writing/TEXT-MANIFEST.md"
 } > .build/content/text-manifest.md
+
+# Include site-owned pages alongside the generated writing content.
+cp -R content/. .build/content/

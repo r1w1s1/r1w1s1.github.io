@@ -13,7 +13,9 @@ personal/
 └── r1w1s1.github.io/      # Hugo configuration, templates, and CSS
 ```
 
-Builds read `../writing` without modifying it. Generated content is ignored by Git.
+Builds read `../writing` without modifying it. Site-owned pages, such as
+`/machines/`, live in `content/` and are copied alongside the generated writing
+content during preparation. Generated content is ignored by Git.
 
 ## Setup
 
