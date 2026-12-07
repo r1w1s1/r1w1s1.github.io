@@ -39,6 +39,21 @@ pre, code {
   font-family: inherit;
 }
 
+@supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+  .thinkpad-i {
+    background-image: linear-gradient(to bottom, #e2231a 0.38em, currentColor 0.38em);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .thinkpad-i {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
 .machine-specs {
   display: flex;
   flex-wrap: wrap;
