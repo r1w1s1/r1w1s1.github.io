@@ -39,6 +39,33 @@ pre, code {
   font-family: inherit;
 }
 
+.machine-specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 2ch;
+}
+
+.machine-specs + h2 {
+  margin-top: 2rem;
+}
+
+.machine-specs pre {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.machine-info {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
 hr {
   border: 0;
   border-top: 1px solid;
