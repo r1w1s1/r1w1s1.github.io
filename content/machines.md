@@ -7,7 +7,7 @@ list = "never"
 render = "always"
 +++
 
-## ThinkPad T14 Gen 2
+## {{< thinkpad >}} T14 Gen 2 {#thinkpad-t14-gen-2}
 
 {{< machine-specs >}}
 Hostname:    RachaelTyrell
@@ -22,7 +22,7 @@ Memory:      38.88 GiB
 Storage (/): 425.28 GiB
 {{< /machine-specs >}}
 
-## ThinkPad X220
+## {{< thinkpad >}} X220 {#thinkpad-x220}
 
 {{< machine-specs >}}
 Hostname:    RoyBatty
