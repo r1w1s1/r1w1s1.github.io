@@ -33,6 +33,6 @@ Clock:       2.50 GHz / 3.20 GHz
 Topology:    2 cores, 4 threads
 Shell:       bash
 Desktop:     bspwm (XLibre)
-Memory:      4 GB
+Memory:      4 GiB
 Storage (/): 104 GiB
 {{< /machine-specs >}}
