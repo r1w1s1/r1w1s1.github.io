@@ -39,6 +39,25 @@ pre, code {
   font-family: inherit;
 }
 
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+}
+
+th, td {
+  padding: 0.4em 0.6em;
+  border: 1px solid #aaa;
+  text-align: left;
+  vertical-align: top;
+}
+
 @supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
   .thinkpad-i {
     background-image: linear-gradient(to bottom, #e2231a 0.38em, currentColor 0.38em);
