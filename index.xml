@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 04 Dec 2026 20:27:39 -0300</lastBuildDate>
+			<lastBuildDate>Tue, 08 Dec 2026 14:49:39 -0300</lastBuildDate>
 		
 			<atom:link href="https://r1w1s1.github.io/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Your AI Agent Needs Engineering, Too</title>
+				<link>https://r1w1s1.github.io/articles/your-ai-agent-needs-engineering-too/</link>
+				<pubDate>Tue, 08 Dec 2026 14:49:39 -0300</pubDate>
+				<guid>https://r1w1s1.github.io/articles/your-ai-agent-needs-engineering-too/</guid>
+				<description>&lt;h1 id=&#34;your-ai-agent-needs-engineering-too&#34;&gt;Your AI Agent Needs Engineering, Too&lt;/h1&gt;&#xA;&lt;p&gt;&lt;em&gt;How I adapted a general-purpose coding agent for SRE and infrastructure incident investigation.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Engineering your AI agent is becoming part of your job as an engineer.&lt;/p&gt;&#xA;&lt;p&gt;Over the past few weeks, I&amp;rsquo;ve been adapting &lt;a href=&#34;https://github.com/earendil-works/pi&#34;&gt;Pi&lt;/a&gt;, a general-purpose coding agent, to my daily work as a site reliability engineer (SRE). I approach its development much as I would any other software or infrastructure project.&lt;/p&gt;&#xA;&lt;p&gt;I analyze its execution history, identify inefficiencies, refactor repetitive operations, build reusable tools, and measure the results.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>NixOS: Why Choose Between Stable and Unstable When You Can Have Both?</title>
 				<link>https://r1w1s1.github.io/articles/nixos-stable-and-unstable/</link>
@@ -27,7 +34,6 @@
 				<guid>https://r1w1s1.github.io/articles/wayland-without-losing-bspwm/</guid>
 				<description>&lt;h1 id=&#34;wayland-without-losing-bspwm--a-pragmatic-experiment-on-nixos&#34;&gt;Wayland Without Losing bspwm — A Pragmatic Experiment on NixOS&lt;/h1&gt;&#xA;&lt;p&gt;I&amp;rsquo;m an XLibre contributor and a longtime X11 user.&lt;/p&gt;&#xA;&lt;p&gt;I wanted to find out whether I could use Wayland without sacrificing my minimalist Unix workflow.&lt;/p&gt;&#xA;&lt;p&gt;So I built a Hyprland environment on NixOS, kept my X11 setup intact, and measured the results.&lt;/p&gt;&#xA;&lt;p&gt;Here&amp;rsquo;s what I learned.&lt;/p&gt;&#xA;&lt;h2 id=&#34;1-keeping-the-workflow&#34;&gt;1. Keeping the Workflow&lt;/h2&gt;&#xA;&lt;p&gt;My X11 desktop is built around XLibre, &lt;code&gt;bspwm&lt;/code&gt;, &lt;code&gt;sxhkd&lt;/code&gt;, &lt;code&gt;dmenu&lt;/code&gt;, &lt;code&gt;xterm&lt;/code&gt; and &lt;code&gt;tmux&lt;/code&gt;. Each component has a relatively narrow responsibility. I use the keyboard to navigate windows and workspaces, launch programs through simple menus, and spend much of my time inside a terminal.&lt;/p&gt;</description>
 			</item>
-			
 			<item>
 				<title>NixOS is not just a distro — it&#39;s a manifesto.</title>
 				<link>https://r1w1s1.github.io/articles/nixos-manifesto/</link>

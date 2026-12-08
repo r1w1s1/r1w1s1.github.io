@@ -47,30 +47,32 @@ in
 <pre><code class="language-sh">sudo nixos-rebuild switch
 </code></pre>
 <p>The result:</p>
-<table>
-	<thead>
-			<tr>
-					<th>Package</th>
-					<th>Stable</th>
-					<th>Unstable</th>
-					<th>Installed</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>bat</td>
-					<td>0.26.1</td>
-					<td>0.27.0</td>
-					<td>0.26.1</td>
-			</tr>
-			<tr>
-					<td>ripgrep</td>
-					<td>15.2.0</td>
-					<td>16.0.0</td>
-					<td>16.0.0</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Package</th>
+        <th scope="col">Stable</th>
+        <th scope="col">Unstable</th>
+        <th scope="col">Installed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>bat</td>
+        <td>0.26.1</td>
+        <td>0.27.0</td>
+        <td>0.26.1</td>
+      </tr>
+      <tr>
+        <td>ripgrep</td>
+        <td>15.2.0</td>
+        <td>16.0.0</td>
+        <td>16.0.0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>Both applications worked, and my stable NixOS base remained unchanged.</p>
 <h2 id="what-happens-to-the-dependencies">What happens to the dependencies?</h2>
 <p>This was the part I really wanted to understand.</p>
@@ -88,63 +90,67 @@ in
 <p>This will not necessarily happen with every combination of packages, but it demonstrates how Nix can accommodate different builds while sharing identical dependencies.</p>
 <h2 id="what-about-disk-space">What about disk space?</h2>
 <p>I measured the difference before and after the experiment.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Measurement</th>
-					<th style="text-align: right">Increase</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Active system closure (NAR size)</td>
-					<td style="text-align: right">12.53 MiB</td>
-			</tr>
-			<tr>
-					<td>Allocated Nix store space</td>
-					<td style="text-align: right">634.24 MiB</td>
-			</tr>
-			<tr>
-					<td>Total filesystem usage</td>
-					<td style="text-align: right">636.52 MiB</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Measurement</th>
+        <th scope="col" style="text-align: right">Increase</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Active system closure (NAR size)</td>
+        <td style="text-align: right">12.53 MiB</td>
+      </tr>
+      <tr>
+        <td>Allocated Nix store space</td>
+        <td style="text-align: right">634.24 MiB</td>
+      </tr>
+      <tr>
+        <td>Total filesystem usage</td>
+        <td style="text-align: right">636.52 MiB</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>The active system closure grew by roughly 13 MiB. The larger filesystem increase covers the broader experiment, including acquiring the second channel and supporting build and activation operations.</p>
 <p>These measurements represent different things, and I did not isolate the cost of each operation.</p>
 <h2 id="can-i-still-roll-back">Can I still roll back?</h2>
 <p>Yes. I tested that too.</p>
-<table>
-	<thead>
-			<tr>
-					<th>Generation</th>
-					<th>bat</th>
-					<th>ripgrep</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>5 (before)</td>
-					<td>Not installed</td>
-					<td>Not installed</td>
-			</tr>
-			<tr>
-					<td>6 (after)</td>
-					<td>0.26.1</td>
-					<td>16.0.0</td>
-			</tr>
-			<tr>
-					<td>5 (rollback)</td>
-					<td>Not installed</td>
-					<td>Not installed</td>
-			</tr>
-			<tr>
-					<td>6 (restored)</td>
-					<td>0.26.1</td>
-					<td>16.0.0</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Generation</th>
+        <th scope="col">bat</th>
+        <th scope="col">ripgrep</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>5 (before)</td>
+        <td>Not installed</td>
+        <td>Not installed</td>
+      </tr>
+      <tr>
+        <td>6 (after)</td>
+        <td>0.26.1</td>
+        <td>16.0.0</td>
+      </tr>
+      <tr>
+        <td>5 (rollback)</td>
+        <td>Not installed</td>
+        <td>Not installed</td>
+      </tr>
+      <tr>
+        <td>6 (restored)</td>
+        <td>0.26.1</td>
+        <td>16.0.0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>I switched between the existing generations without rebooting, rebuilding, or downloading the packages again.</p>
 <p>The stable base remained unchanged throughout the experiment.</p>
 <p>Of course, system generations do not replace backups or roll back your personal files and databases.</p>

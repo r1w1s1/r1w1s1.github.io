@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your AI Agent Needs Engineering, Too | ~/writings</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="alternate" type="application/rss+xml" title="~/writings" href="/index.xml">
+</head>
+<body>
+  <main>
+    
+<nav aria-label="Home"><a href="/">← ~/writings</a></nav>
+<article>
+  <h1 id="your-ai-agent-needs-engineering-too">Your AI Agent Needs Engineering, Too</h1>
+<p><em>How I adapted a general-purpose coding agent for SRE and infrastructure incident investigation.</em></p>
+<p>Engineering your AI agent is becoming part of your job as an engineer.</p>
+<p>Over the past few weeks, I&rsquo;ve been adapting <a href="https://github.com/earendil-works/pi">Pi</a>, a general-purpose coding agent, to my daily work as a site reliability engineer (SRE). I approach its development much as I would any other software or infrastructure project.</p>
+<p>I analyze its execution history, identify inefficiencies, refactor repetitive operations, build reusable tools, and measure the results.</p>
+<h2 id="the-results">The results</h2>
+<p>I analyzed 119 recorded sessions to see how the agent&rsquo;s behavior changed as I refined it:</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">What improved</th>
+        <th scope="col" style="text-align: right">Before</th>
+        <th scope="col" style="text-align: right">After</th>
+        <th scope="col" style="text-align: right">Improvement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Typical tool-response size</td>
+        <td style="text-align: right">6,717 chars</td>
+        <td style="text-align: right">2,069 chars</td>
+        <td style="text-align: right"><strong>69.2% smaller</strong></td>
+      </tr>
+      <tr>
+        <td>Typical peak prompt size</td>
+        <td style="text-align: right">60,872 tokens</td>
+        <td style="text-align: right">36,002 tokens</td>
+        <td style="text-align: right"><strong>40.9% smaller</strong></td>
+      </tr>
+      <tr>
+        <td>Largest recorded prompt</td>
+        <td style="text-align: right">250,748 tokens</td>
+        <td style="text-align: right">111,783 tokens</td>
+        <td style="text-align: right"><strong>55.4% smaller</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p><em>Typical values represent medians across sessions, using each session&rsquo;s average tool-response size or peak prompt size. See the technical appendix for sample sizes and methodology.</em></p>
+<p>At the same time, my operational policy grew by approximately 36%.</p>
+<p>Even as I added more operational instructions, prompts and tool responses became substantially smaller.</p>
+<p>The way it composed commands also changed:</p>
+<ul>
+<li>References to reusable helper scripts increased from 0.1% to 24.2% of Bash and Code Mode calls.</li>
+<li>Calls containing inline Python decreased from 36.9% to 22.3%.</li>
+</ul>
+<p>Rather than asking the model to figure out the same operation over and over, I increasingly give it a tool built for the job.</p>
+<p>These are observational results from my working environment, not a controlled benchmark.</p>
+<p>Whether you work in infrastructure, security, or software development, the default agent is just a starting point.</p>
+<p>The engineering principles haven&rsquo;t changed. I now apply them to the agent itself.</p>
+<hr>
+<h2 id="why-i-started">Why I started</h2>
+<p>My goal was straightforward: give the agent a Jira ticket URL and let it investigate the underlying infrastructure problem with as little human intervention as possible.</p>
+<p>A coding agent already knows how to execute commands, analyze logs, read files, interact with APIs, and write scripts. What it doesn&rsquo;t have is my operational context. When investigating an infrastructure alert, it needs to identify the affected environment, understand the alerting rule, consult the appropriate runbook, collect evidence, and determine whether an intervention is necessary.</p>
+<p>A technically correct command executed against the wrong Kubernetes cluster is still a mistake.</p>
+<p>I didn&rsquo;t need to train another model or fork Pi. I needed to engineer the environment in which the model operates.</p>
+<h2 id="learning-from-the-agents-own-history">Learning from the agent&rsquo;s own history</h2>
+<p>One of the most useful things I did was ask Pi to analyze its own execution history. The initial review covered 47 recorded sessions, approximately 20.9 MB of JSONL data. I wanted to find out which operations the agent repeated, which tool responses were unnecessarily large, and where execution errors occurred.</p>
+<p>I already had a reasonably complete Linux toolchain, including <code>kubectl</code>, <code>oc</code>, <code>velero</code>, <code>helm</code>, <code>argocd</code>, <code>jq</code>, <code>yq</code>, <code>ripgrep</code>, and Python. The review showed that I didn&rsquo;t need many more packages. I needed better interfaces for the tools I already had.</p>
+<p>For example, the agent repeatedly had to establish the correct Kubernetes context because each non-interactive shell started without the required environment. I introduced <code>kctx.py</code> to make context resolution a reusable operation.</p>
+<p>Other helpers followed:</p>
+<ul>
+<li><code>check-alert.py</code> for alert verification.</li>
+<li><code>inventory-cluster.py</code> for infrastructure inventory.</li>
+<li><code>ticket-cache.py</code> for persistent investigation state.</li>
+<li><code>runbook-cache.py</code> for validating and maintaining cached operational documentation.</li>
+</ul>
+<p>The runbook cache handles schema validation, content hashes, version history, and atomic file updates. These are ordinary software engineering problems. I see little benefit in asking a language model to solve them repeatedly.</p>
+<p>Whenever I can express an operational invariant in code, I&rsquo;d rather do that than add another paragraph to <code>AGENTS.md</code>.</p>
+<h2 id="engineering-the-agent">Engineering the agent</h2>
+<p>I currently run Pi 1.8.0 on <a href="https://nixos.org/">NixOS</a> under WSL, using the Nixpkgs package with a version override. NixOS provides a declarative foundation for the agent configuration, runtime dependencies, and local toolchain.</p>
+<p>The architecture combines operational policies, specialized knowledge, deterministic tools, and persistent investigation state.</p>
+<pre><code>                  Pi Agent
+                      |
+              Operational Policy
+                      |
+             Skills and References
+                      |
+            Investigation Workflow
+              /               \
+        Local CLI          MCP / Code Mode
+          Tools
+              \               /
+           Infrastructure and APIs
+                      |
+             Local Evidence Store
+</code></pre>
+<p>The global <code>AGENTS.md</code> defines how investigations should proceed, how evidence should be handled, and when human approval is required.</p>
+<p>Skills provide domain-specific knowledge. Investigating an OpenSearch issue calls for different procedures than investigating a failed Velero backup or a Kubernetes RBAC issue. Rather than loading every procedure into the initial context, the agent retrieves the relevant material as the investigation progresses.</p>
+<p>Ticket information and collected evidence are stored locally, so the agent can retrieve earlier findings in subsequent sessions without repeating the entire investigation. Before making consequential changes, the agent must recheck facts that may have changed and verify that cached runbooks are up to date.</p>
+<h2 id="reduce-noise-before-it-reaches-the-model">Reduce noise before it reaches the model</h2>
+<p>Infrastructure tools are particularly good at producing large amounts of data. If I only need to know which pods are not ready, why return the complete JSON representation of every pod to the model?</p>
+<p>A focused query might look like this:</p>
+<pre><code class="language-bash">kubectl get pods -n example -o json |
+  jq -r '.items[]
+    | select(
+        ([.status.conditions[]?
+          | select(.type == &quot;Ready&quot; and .status == &quot;True&quot;)]
+          | length) == 0
+      )
+    | .metadata.name'
+</code></pre>
+<p>This example returns only the names of pods that don&rsquo;t have a <code>Ready</code> condition set to <code>True</code>, rather than their full JSON representations.</p>
+<p>The same principle applies to Jira responses, monitoring queries, application logs, and operational documentation.</p>
+<p>My current configuration uses Pi&rsquo;s built-in <a href="https://github.com/earendil-works/pi/blob/v1.8.0/packages/codemode/README.md">Code Mode</a> to interact with <a href="https://modelcontextprotocol.io/">MCP</a> tools. It executes model-generated JavaScript in a QuickJS sandbox compiled to WebAssembly. Intermediate tool results can be processed programmatically before selected information is returned to the model.</p>
+<p>However, Code Mode does not automatically make tool outputs smaller.</p>
+<p>In my session history, approximately 95% of the original token volume associated with truncated tool results came from Code Mode. That is where oversized outputs were concentrated in my environment, not evidence that Code Mode is inherently less efficient.</p>
+<p>The output still needs to be engineered.</p>
+<h2 id="cli-or-mcp">CLI or MCP?</h2>
+<p>I also experimented with replacing Jira MCP operations with local CLI tools.</p>
+<p>The CLI showed lower reported total token counts and less variation in those counts, but required more fresh input tokens and was slower. Given those trade-offs and the limitations of the 45-run benchmark, I found no compelling reason to replace the existing integration.</p>
+<p>I kept Jira MCP.</p>
+<p>My agent uses both approaches. Local scripts are particularly useful when I need a predictable output format, a specific capability, or an operational constraint enforced in code.</p>
+<p>The detailed benchmark is included in the methodology section below.</p>
+<h2 id="autonomous-investigation-controlled-execution">Autonomous investigation, controlled execution</h2>
+<p>I don&rsquo;t want to approve every diagnostic command. I also don&rsquo;t want an agent making arbitrary changes to infrastructure.</p>
+<p>I defined three operational risk categories:</p>
+<ul>
+<li><strong>R1:</strong> Investigation and narrowly scoped, predefined operations.</li>
+<li><strong>R2:</strong> Infrastructure changes requiring explicit approval.</li>
+<li><strong>R3:</strong> Ticket closure requiring separate approval, with a narrowly defined exception for validated recovery.</li>
+</ul>
+<p>The agent can collect evidence, evaluate hypotheses, and identify possible remediation paths autonomously. Before a consequential infrastructure change, it should explain what it plans to change, why, what impact it expects, and how it will verify recovery.</p>
+<p>Some constraints are implemented in deterministic tools, but the broader operational policy still relies heavily on instructions.</p>
+<p>An instruction telling an agent not to execute a command is not equivalent to preventing that command from being executed.</p>
+<p>For infrastructure operations, that distinction is fundamental.</p>
+<h2 id="a-real-investigation">A real investigation</h2>
+<p>In one investigation involving <a href="https://velero.io/">Velero</a>, the agent encountered repeated backup failures during multipart uploads to object storage. The initial hypothesis was a transient transport failure.</p>
+<p>Further investigation revealed that separate backup attempts had failed at the same multipart upload stage, with an HTTP/2 <code>PROTOCOL_ERROR</code>. That evidence weakened the initial explanation, and the agent revised its hypothesis.</p>
+<p>After additional investigation and human approval, a recovery procedure was executed. A subsequent backup completed without errors, and the monitoring state was checked again. We confirmed the failure pattern and verified recovery, but the underlying cause of the transport failure remained unknown.</p>
+<p>The agent also made mistakes.</p>
+<p>At one point, it generated TypeScript syntax inside a JavaScript execution environment:</p>
+<pre><code class="language-javascript">result as any
+</code></pre>
+<p>Another tool call used the wrong parameter name and required a retry. The agent recovered from these errors, but they exposed weaknesses in tool discovery, documentation, and execution contracts. Those are problems I can address in the next iteration.</p>
+<h2 id="whats-next">What&rsquo;s next</h2>
+<p>I&rsquo;ve spent years adapting my tools to the way I work. I see no reason to treat AI agents differently.</p>
+<p>My next step is to move more operational safeguards from instructions into code, particularly for changes to infrastructure and sensitive data handling. The agent&rsquo;s execution history will continue to guide those decisions.</p>
+<hr>
+<h2 id="technical-appendix-methodology-and-limitations">Technical appendix: methodology and limitations</h2>
+<p>Here&rsquo;s how I collected the measurements, designed the experiments, and tested the implementation.</p>
+<h3 id="1-session-analysis">1. Session analysis</h3>
+<p>Following the initial review of 47 sessions, I conducted a broader analysis covering 119 recorded sessions. I extracted recorded API usage and tool-result payload sizes from the JSONL session history.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col" style="text-align: right">Before</th>
+        <th scope="col" style="text-align: right">After</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sessions in prompt comparison</td>
+        <td style="text-align: right">65</td>
+        <td style="text-align: right">54</td>
+      </tr>
+      <tr>
+        <td>Sessions in tool-result comparison</td>
+        <td style="text-align: right">45</td>
+        <td style="text-align: right">42</td>
+      </tr>
+      <tr>
+        <td>Median per-session mean tool-result size</td>
+        <td style="text-align: right">6,717 chars</td>
+        <td style="text-align: right">2,069 chars</td>
+      </tr>
+      <tr>
+        <td>Median peak prompt size</td>
+        <td style="text-align: right">60,872 tokens</td>
+        <td style="text-align: right">36,002 tokens</td>
+      </tr>
+      <tr>
+        <td>Maximum observed prompt size</td>
+        <td style="text-align: right">250,748 tokens</td>
+        <td style="text-align: right">111,783 tokens</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>I used December 3, 2026, as the cutoff for the main before-and-after comparison. The payload comparison uses narrower observation windows around that boundary. Mean tool-result size was calculated for each session, and the median of those session-level values was used for comparison.</p>
+<p>Peak prompt size was calculated using the recorded token usage for each assistant turn:</p>
+<pre><code class="language-python">ctx = input + cacheRead + cacheWrite
+</code></pre>
+<p>The maximum value across assistant turns represents the session&rsquo;s peak prompt size. Output and reasoning tokens are excluded. This measures reported request input rather than independently verified context-window occupancy.</p>
+<p>Eight sessions with zero recorded usage were retained in the dataset. The effect of excluding them was not evaluated.</p>
+<p>The analysis includes four model configurations. Workloads, tools, output filtering, and agent configuration evolved simultaneously. The results are observational and do not isolate the contribution of individual optimizations.</p>
+<h3 id="2-toolchain-adoption">2. Toolchain adoption</h3>
+<p>The comparison covers 1,214 Bash and Code Mode calls before the main introduction of the helpers and 3,263 afterward.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Tool-call argument patterns</th>
+        <th scope="col" style="text-align: right">Before</th>
+        <th scope="col" style="text-align: right">After</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Inline Python</td>
+        <td style="text-align: right">36.9%</td>
+        <td style="text-align: right">22.3%</td>
+      </tr>
+      <tr>
+        <td>References to helper scripts</td>
+        <td style="text-align: right">0.1%</td>
+        <td style="text-align: right">24.2%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Categories were identified through pattern matching on tool-call arguments and are not mutually exclusive. These measurements describe changes in command composition rather than verified script execution or command correctness.</p>
+<h3 id="3-cli-versus-mcp-benchmark">3. CLI versus MCP benchmark</h3>
+<p>The experiment used five Jira tasks, three approaches, and three execution orders, for a total of 45 runs against identical frozen fixtures. All runs used the same model configuration with medium reasoning effort.</p>
+<p>The three approaches were:</p>
+<ul>
+<li><strong>Raw MCP:</strong> conventional Jira MCP access.</li>
+<li><strong>MCP with intended field projection:</strong> an attempt to restrict the fields returned by MCP.</li>
+<li><strong>CLI:</strong> a local command-line implementation for Jira operations.</li>
+</ul>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col" style="text-align: right">Raw MCP</th>
+        <th scope="col" style="text-align: right">MCP (intended field projection)</th>
+        <th scope="col" style="text-align: right">CLI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Median reported fresh input tokens</td>
+        <td style="text-align: right">430</td>
+        <td style="text-align: right">554</td>
+        <td style="text-align: right">624</td>
+      </tr>
+      <tr>
+        <td>Median reported total tokens</td>
+        <td style="text-align: right">4,872</td>
+        <td style="text-align: right">6,367</td>
+        <td style="text-align: right">2,374</td>
+      </tr>
+      <tr>
+        <td>Reported total-token IQR</td>
+        <td style="text-align: right">6,793</td>
+        <td style="text-align: right">6,590</td>
+        <td style="text-align: right">645</td>
+      </tr>
+      <tr>
+        <td>Runs passing validation</td>
+        <td style="text-align: right">15/15</td>
+        <td style="text-align: right">12/15</td>
+        <td style="text-align: right">15/15</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Fresh input tokens represent newly processed input, excluding cached input. Reported total tokens include cached input. The interquartile range (IQR) describes the spread of the middle 50% of measurements.</p>
+<p>Compared with raw MCP, the CLI showed approximately 51% fewer reported total tokens and substantially lower variability. However, it required more fresh input tokens and was approximately 24% slower: a median of 10.24 seconds compared with 8.26 seconds for raw MCP.</p>
+<p>The primary metric, input plus cache-write tokens, was defined before execution. Cache writes were zero across all 45 runs. The measurement harness extracted usage from the final <code>turn_end</code> event rather than independently accumulating usage across every turn.</p>
+<p>Much of the variation in reported total tokens for the MCP approaches was associated with differences in cache reads.</p>
+<p>The three validation failures in the intended field-projection approach involved formatting or response structure. One answer was factually correct but rejected by the validator. The harness did not establish a reliable distinction between the two MCP approaches, and the evidence does not demonstrate that field projection caused those failures.</p>
+<p>An earlier benchmark iteration was also invalidated after duplicated measurements and a missing test result were discovered.</p>
+<p>The experiment therefore does not establish that either CLI or MCP is inherently more efficient, nor does it demonstrate verified cumulative token savings.</p>
+<h3 id="4-testing-the-agents-infrastructure">4. Testing the agent&rsquo;s infrastructure</h3>
+<p>The current implementation includes 166 offline Python test cases across two suites of 149 and 17 tests, covering operational helpers and policy documentation. The tests run using <code>unittest</code> without requiring access to production infrastructure.</p>
+<p>During a review, I found that 53 tests in the larger suite simply checked whether particular instructions existed in Markdown files. Those tests help detect accidental changes to policy documents, but they do not prove that the agent follows the instructions.</p>
+<p>I would rather have a deterministic helper with a well-tested input/output contract than dozens of tests confirming that my prompt contains the right words.</p>
+<p>Behavioral evaluation and mechanical enforcement remain separate engineering problems.</p>
+<h3 id="5-what-remains-unmeasured">5. What remains unmeasured</h3>
+<p>Smaller prompts and tool outputs are useful engineering indicators, but they don&rsquo;t establish equivalent reductions in cumulative token consumption or cost. Diagnostic accuracy, command correctness, incident resolution time, and policy compliance require separate evaluation.</p>
+<p>The architecture and its measurements are still evolving.</p>
+
+</article>
+
+  </main>
+</body>
+</html>
