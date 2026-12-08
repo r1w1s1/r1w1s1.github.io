@@ -28,6 +28,54 @@ h2 {
   font-size: 1.2rem;
 }
 
+.publication-header {
+  margin: 1.75rem 0 2rem;
+}
+
+.publication-header h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.8rem;
+}
+
+.publication-header p {
+  margin: 0.75rem 0 0;
+}
+
+.publication-header .publication-date {
+  margin-top: 1rem;
+}
+
+.publication-toc {
+  margin-bottom: 2rem;
+}
+
+.publication-toc summary {
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.publication-toc ul {
+  padding-left: 2ch;
+}
+
+.publication-toc li {
+  margin: 0.25em 0;
+}
+
+.publication-body > :first-child {
+  margin-top: 0;
+}
+
+.publication-body h2 {
+  margin: 2rem 0 0.75rem;
+}
+
+.publication-body h3 {
+  margin: 1.5rem 0 0.75rem;
+}
+
 pre {
   background: #f0f0f0;
   padding: 0.75em;

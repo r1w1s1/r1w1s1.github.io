@@ -11,9 +11,38 @@
   <main>
     
 <nav aria-label="Home"><a href="/">← ~/writings</a></nav>
-<article>
-  <h1 id="wayland-x11-and-the-trade-offs-of-minimalism">Wayland, X11, and the Trade-offs of Minimalism</h1>
-<h2 id="tldr">TL;DR</h2>
+
+<article class="publication">
+  
+    
+    
+    
+      
+    
+    <header class="publication-header">
+      <h1 id="wayland-x11-and-the-trade-offs-of-minimalism">Wayland, X11, and the Trade-offs of Minimalism</h1>
+
+      
+      <p class="publication-date"><time datetime="2026-11-30">2026-11-30</time></p>
+      
+    </header>
+    
+    <details class="publication-toc">
+      <summary>Contents</summary>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#tldr">TL;DR</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#purpose-of-this-document">Purpose of This Document</a></li>
+    <li><a href="#who-this-is-for">Who This Is For</a></li>
+    <li><a href="#arguments">Arguments</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </details>
+    
+    <div class="publication-body">
+      <h2 id="tldr">TL;DR</h2>
 <p>Wayland’s core protocol is small and well-defined, but the surrounding ecosystem is large, fast-moving, and complex. This shifts responsibility upward into compositors and related components, increasing maintenance costs for small projects.</p>
 <p>Minimal systems like X11, <code>dwm</code>, <code>st</code>, and <code>doas</code> succeed because they have clear scope, stable interfaces, and a well-defined notion of correctness. For users who value predictability and long-term sustainability, X11 (or XLibre) remains a valid and pragmatic choice today.</p>
 <h2 id="overview">Overview</h2>
@@ -54,6 +83,8 @@
 <p>Wayland represents a different set of trade-offs. Its goals are valid, but the surrounding ecosystem has not yet reached the level of stability required for small teams and long-lived systems to adopt it without significant cost.</p>
 <p>Until that stabilization occurs, choosing boring, predictable systems remains a rational and defensible engineering decision.</p>
 
+    </div>
+  
 </article>
 
   </main>

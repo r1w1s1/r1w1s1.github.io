@@ -11,10 +11,51 @@
   <main>
     
 <nav aria-label="Home"><a href="/">← ~/writings</a></nav>
-<article>
-  <h1 id="your-ai-agent-needs-engineering-too">Your AI Agent Needs Engineering, Too</h1>
+
+<article class="publication">
+  
+    
+    
+    
+      
+    
+    <header class="publication-header">
+      <h1 id="your-ai-agent-needs-engineering-too">Your AI Agent Needs Engineering, Too</h1>
 <p><em>How I adapted a general-purpose coding agent for SRE and infrastructure incident investigation.</em></p>
-<p>Engineering your AI agent is becoming part of your job as an engineer.</p>
+
+      
+      <p class="publication-date"><time datetime="2026-12-08">2026-12-08</time></p>
+      
+    </header>
+    
+    <details class="publication-toc">
+      <summary>Contents</summary>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#the-results">The results</a></li>
+    <li><a href="#why-i-started">Why I started</a></li>
+    <li><a href="#learning-from-the-agents-own-history">Learning from the agent&rsquo;s own history</a></li>
+    <li><a href="#engineering-the-agent">Engineering the agent</a></li>
+    <li><a href="#reduce-noise-before-it-reaches-the-model">Reduce noise before it reaches the model</a></li>
+    <li><a href="#cli-or-mcp">CLI or MCP?</a></li>
+    <li><a href="#autonomous-investigation-controlled-execution">Autonomous investigation, controlled execution</a></li>
+    <li><a href="#a-real-investigation">A real investigation</a></li>
+    <li><a href="#whats-next">What&rsquo;s next</a></li>
+    <li><a href="#technical-appendix-methodology-and-limitations">Technical appendix: methodology and limitations</a>
+      <ul>
+        <li><a href="#1-session-analysis">1. Session analysis</a></li>
+        <li><a href="#2-toolchain-adoption">2. Toolchain adoption</a></li>
+        <li><a href="#3-cli-versus-mcp-benchmark">3. CLI versus MCP benchmark</a></li>
+        <li><a href="#4-testing-the-agents-infrastructure">4. Testing the agent&rsquo;s infrastructure</a></li>
+        <li><a href="#5-what-remains-unmeasured">5. What remains unmeasured</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </details>
+    
+    <div class="publication-body">
+      <p>Engineering your AI agent is becoming part of your job as an engineer.</p>
 <p>Over the past few weeks, I&rsquo;ve been adapting <a href="https://github.com/earendil-works/pi">Pi</a>, a general-purpose coding agent, to my daily work as a site reliability engineer (SRE). I approach its development much as I would any other software or infrastructure project.</p>
 <p>I analyze its execution history, identify inefficiencies, refactor repetitive operations, build reusable tools, and measure the results.</p>
 <h2 id="the-results">The results</h2>
@@ -289,6 +330,8 @@
 <p>Smaller prompts and tool outputs are useful engineering indicators, but they don&rsquo;t establish equivalent reductions in cumulative token consumption or cost. Diagnostic accuracy, command correctness, incident resolution time, and policy compliance require separate evaluation.</p>
 <p>The architecture and its measurements are still evolving.</p>
 
+    </div>
+  
 </article>
 
   </main>
