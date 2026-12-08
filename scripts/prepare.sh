@@ -27,11 +27,20 @@ for section in articles papers; do
             printf 'Expected a first-line H1 heading: %s\n' "$source" >&2
             exit 1
         }
-        # Use source history, or file modification time for uncommitted documents.
-        date=$(git -C "$writing" log -1 --format=%cI -- "$section/${source##*/}")
-        test -n "$date" || date=$(date --iso-8601=seconds --reference="$source")
+        # Publication dates are explicit; edits and rebuilds must not change them.
+        date=
+        while read -r path published; do
+            if test "$path" = "$section/${source##*/}"; then
+                date=$published
+                break
+            fi
+        done < publication-dates.txt
         {
-            printf '+++\ntitle = "%s"\ndate = %s\n+++\n\n' "$title" "$date"
+            printf '+++\ntitle = "%s"\n' "$title"
+            if test -n "$date"; then
+                printf 'date = "%s"\n' "$date"
+            fi
+            printf '+++\n\n'
             cat "$source"
         } > ".build/content/$section/${source##*/}"
     done

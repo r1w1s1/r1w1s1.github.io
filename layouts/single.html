@@ -1,6 +1,30 @@
 {{ define "main" }}
 <nav aria-label="Home"><a href="{{ site.Home.RelPermalink }}">← ~/writings</a></nav>
-<article>
-  {{ .Content }}
+{{ $publication := in (slice "articles" "papers") .Section }}
+<article{{ if $publication }} class="publication"{{ end }}>
+  {{ if $publication }}
+    {{/* Keep the source title and optional standalone emphasized subtitle intact. */}}
+    {{ $header := "" }}
+    {{ range findRE `(?s)^<h1\b[^>]*>.*?</h1>\s*(?:<p><em>.*?</em></p>\s*)?` .Content 1 }}
+      {{ $header = . }}
+    {{ end }}
+    <header class="publication-header">
+      {{ $header | safeHTML }}
+      {{ if not .PublishDate.IsZero }}
+      <p class="publication-date"><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "2006-01-02" }}</time></p>
+      {{ end }}
+    </header>
+    {{ if and (ge .WordCount 800) (ge (len .Fragments.Identifiers) 4) }}
+    <details class="publication-toc">
+      <summary>Contents</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
+    <div class="publication-body">
+      {{ strings.TrimPrefix $header .Content | safeHTML }}
+    </div>
+  {{ else }}
+    {{ .Content }}
+  {{ end }}
 </article>
 {{ end }}

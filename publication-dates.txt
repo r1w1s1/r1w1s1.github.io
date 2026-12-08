@@ -1,0 +1,11 @@
+# Source path and original website publication date (YYYY-MM-DD).
+# Initial dates come from each page's first addition to gh-pages.
+articles/nixos-maintenance.md 2026-11-30
+articles/nixos-manifesto.md 2026-11-30
+articles/nixos-stable-and-unstable.md 2026-12-04
+articles/wayland-without-losing-bspwm.md 2026-11-30
+articles/your-ai-agent-needs-engineering-too.md 2026-12-08
+papers/understanding-slackware-philosophy.md 2026-11-30
+papers/understanding-wayland-x11-and-minimalism.md 2026-11-30
+papers/why-nvi-exists.md 2026-11-30
+papers/window-manager-agnostic-workflows.md 2026-11-30

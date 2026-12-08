@@ -49,8 +49,30 @@ cleaning. Override the source path with `make build WRITING=/path/to/writing`.
 
 1. Add or edit a `.md` file directly in `writing/articles/` or `writing/papers/`.
 2. Start the first line with `# Title`; do not add Hugo front matter.
-3. Run `make prepare` or restart the preview to review changes.
-4. Commit and push changes in `writing`, then rebuild the website.
+3. Record the original website publication date in `publication-dates.txt` as
+   `articles/<filename>.md YYYY-MM-DD` or `papers/<filename>.md YYYY-MM-DD`.
+   Leave it unchanged when editing an existing publication. Undated documents
+   remain undated; builds never substitute a commit date or file modification time.
+4. Run `make prepare` or restart the preview to review changes.
+5. Commit and push changes in `writing`, then rebuild the website.
+
+For example, when publishing `writing/articles/example.md` on December 10, 2026,
+add this line to the website's `publication-dates.txt`:
+
+```text
+articles/example.md 2026-12-10
+```
+
+Use the actual publication date, not the example date. No template changes are
+needed; the next build uses that entry for the visible date and RSS. Hugo omits
+future-dated publications until their publication date; `--buildFuture` enables
+advance review when passed to Hugo locally.
+
+Articles and Papers share a publication header: source title, optional standalone
+emphasized subtitle, and publication date. Publications with at least 800 words
+and three section headings receive a native collapsible table of contents,
+closed by default, with level-two and level-three heading links, including
+technical appendix subsections. Select "Contents" to expand or collapse it.
 
 Keep filenames stable to preserve URLs. Link to documents using
 `/articles/<filename>/` or `/papers/<filename>/`, without the `.md` extension.
@@ -82,5 +104,7 @@ Hugo generates these automatically:
 - RSS: `/index.xml`
 - Sitemap: `/sitemap.xml`
 
-RSS dates reflect source commit dates, not original publication dates. Documents
-without commit history use their source file modification time until committed.
+RSS dates and visible publication dates use the same fixed entries in
+`publication-dates.txt`. The initial entries reflect each page's first recorded
+publication in the website's `gh-pages` history, using the publication commit's
+local calendar date. Rebuilds and source edits do not change these dates.
